@@ -29,4 +29,19 @@ data "aws_iam_policy_document" "dynamo_db_for_github" {
       values   = ["*:$${aws:ResourceTag/GithubTeam}:*"]
     }
   }
+
+  statement {
+    sid    = "AllowDynamoDBDescribeAutoScaling"
+    effect = "Allow"
+
+    actions = [
+      "application-autoscaling:DescribeScalingPolicies",
+      "application-autoscaling:DescribeScalableTargets",
+      "application-autoscaling:DescribeScheduledActions",
+      "application-autoscaling:DescribeScalingActivities",
+    ]
+
+    resources = ["*"]
+  }
+
 }
