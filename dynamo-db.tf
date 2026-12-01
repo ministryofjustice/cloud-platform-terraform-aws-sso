@@ -31,7 +31,7 @@ data "aws_iam_policy_document" "dynamo_db_for_github" {
   }
 
   statement {
-    sid    = "AllowDynamoDBVDescribeAutoScaling"
+    sid    = "AllowDynamoDBDescribeAutoScaling"
     effect = "Allow"
 
     actions = [
