@@ -107,3 +107,59 @@ resource "aws_iam_role_policy_attachment" "api_gateway_for_github" {
   role       = aws_iam_role.github_access.name
   policy_arn = aws_iam_policy.api_gateway_for_github.arn
 }
+
+resource "aws_iam_role" "github_actions_kube_scale" {
+  name                 = "github-actions-kube-scale"
+  assume_role_policy   = data.aws_iam_policy_document.kube_scale_policy.json
+  max_session_duration = 10 * 3600
+
+  inline_policy {
+    name   = "github-actions-kube-scale"
+    policy = data.aws_iam_policy_document.kube_scale_permissions.json
+  }
+}
+
+data "aws_iam_policy_document" "kube_scale_policy" {
+  statement {
+    effect  = "Allow"
+    actions = ["sts:AssumeRoleWithWebIdentity"]
+
+    principals {
+      type = "Federated"
+      identifiers = [
+        "arn:aws:iam::754256621582:oidc-provider/token.actions.githubusercontent.com"
+      ]
+    }
+
+    condition {
+      test     = "StringEquals"
+      variable = "token.actions.githubusercontent.com:aud"
+      values   = ["sts.amazonaws.com"]
+    }
+
+    condition {
+      test     = "StringLike"
+      variable = "token.actions.githubusercontent.com:sub"
+      values = [
+        "repo:ministryofjustice/<repo-name>:*"
+      ]
+    }
+  }
+}
+
+data "aws_iam_policy_document" "kube_scale_permissions" {
+  statement {
+    sid    = "DescribeEKSClusters"
+    effect = "Allow"
+
+    actions = [
+      "eks:DescribeCluster"
+    ]
+
+    resources = [
+      "arn:aws:eks:eu-west-2:754256621582:cluster/live",
+      "arn:aws:eks:eu-west-2:754256621582:cluster/live-2",
+      "arn:aws:eks:eu-west-2:754256621582:cluster/manager"
+    ]
+  }
+}
