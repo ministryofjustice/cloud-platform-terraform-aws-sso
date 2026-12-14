@@ -141,9 +141,10 @@ data "aws_iam_policy_document" "kube_scale_policy" {
       test     = "StringLike"
       variable = "token.actions.githubusercontent.com:sub"
       values = [
-        "repo:ministryofjustice/cloud-platform-security-issues:*"
+        "repo:ministryofjustice/cloud-platform-security-issues:ref:refs/heads/main"
       ]
     }
+
   }
 }
 
