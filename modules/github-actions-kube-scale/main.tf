@@ -42,6 +42,24 @@ resource "kubernetes_cluster_role_v1" "kube_scale" {
     resources  = ["deployments/scale"]
     verbs      = ["get", "update", "patch"]
   }
+
+  rule {
+    api_groups = ["apps"]
+    resources  = ["statefulsets"]
+    verbs      = ["get", "list"]
+  }
+
+  rule {
+    api_groups = ["apps"]
+    resources  = ["statefulsets/scale"]
+    verbs      = ["get", "update", "patch"]
+  }
+
+  rule {
+    api_groups = ["batch"]
+    resources  = ["cronjobs"]
+    verbs      = ["get", "list", "patch"]
+  }
 }
 
 resource "kubernetes_cluster_role_binding_v1" "kube_scale" {
