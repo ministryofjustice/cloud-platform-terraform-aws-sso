@@ -55,11 +55,6 @@ resource "kubernetes_cluster_role_v1" "kube_scale" {
     verbs      = ["get", "update", "patch"]
   }
 
-  rule {
-    api_groups = ["batch"]
-    resources  = ["cronjobs"]
-    verbs      = ["get", "list", "patch"]
-  }
 }
 
 resource "kubernetes_cluster_role_binding_v1" "kube_scale" {
