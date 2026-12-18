@@ -175,6 +175,7 @@ No modules.
 
 | Name | Description |
 |------|-------------|
+| <a name="output_github_actions_kube_scale_role_arn"></a> [github\_actions\_kube\_scale\_role\_arn](#output\_github\_actions\_kube\_scale\_role\_arn) | n/a |
 | <a name="output_github_teams_filter_api_key"></a> [github\_teams\_filter\_api\_key](#output\_github\_teams\_filter\_api\_key) | n/a |
 | <a name="output_saml_login_page"></a> [saml\_login\_page](#output\_saml\_login\_page) | n/a |
 <!-- END_TF_DOCS -->
