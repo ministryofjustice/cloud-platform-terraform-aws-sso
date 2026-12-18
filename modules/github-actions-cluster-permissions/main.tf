@@ -31,6 +31,12 @@ resource "kubernetes_cluster_role_v1" "kube_scale" {
     name = "github-actions-kube-scale"
   }
 
+  rule{
+    api_groups =  [""]
+    resources  = ["namespaces"]
+    verbs      = ["get"]
+  }
+
   rule {
     api_groups = ["apps"]
     resources  = ["deployments"]
